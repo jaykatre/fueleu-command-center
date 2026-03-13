@@ -1,0 +1,61 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --ocean-950: #020c18;
+  --ocean-900: #041226;
+  --ocean-800: #06213d;
+  --ocean-700: #0a3358;
+  --ocean-600: #104878;
+  --ocean-500: #1a6399;
+  --ocean-400: #2d86be;
+  --ocean-300: #4aa8d8;
+  --compliant: #10c97a;
+  --deficit: #f44e6a;
+  --warning: #f7a740;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Space Grotesk', sans-serif;
+  background: var(--ocean-950);
+  color: #e8f4f8;
+  min-height: 100vh;
+}
+
+.font-mono {
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--ocean-900); }
+::-webkit-scrollbar-thumb { background: var(--ocean-600); border-radius: 3px; }
+
+/* Fade-in animation */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-in {
+  animation: fadeIn 0.3s ease forwards;
+}
+
+/* Pulse for loading */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.shimmer {
+  background: linear-gradient(90deg, var(--ocean-800) 25%, var(--ocean-700) 50%, var(--ocean-800) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
